@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xianyu110.github.io/grok-4-6-guide/sitemap.xml
