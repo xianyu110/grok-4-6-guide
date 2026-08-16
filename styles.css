@@ -33,6 +33,15 @@ a {
   text-underline-offset: 4px;
 }
 
+code {
+  padding: 2px 6px;
+  color: #c91f18;
+  background: #ececea;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
 .site-header {
   position: sticky;
   z-index: 20;
@@ -309,6 +318,10 @@ h1 {
   color: var(--muted);
 }
 
+.article-section > p {
+  color: var(--muted);
+}
+
 .article-section {
   scroll-margin-top: 100px;
   margin-top: 100px;
@@ -352,6 +365,145 @@ p {
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.25;
   letter-spacing: 0;
+}
+
+.verdict-box {
+  padding: 42px;
+  color: var(--white);
+  background: #111113;
+}
+
+.verdict-box p {
+  max-width: 580px;
+  margin: 0;
+  color: #bdbdc2;
+}
+
+.verdict-box > p:first-child {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.verdict-box strong {
+  display: block;
+  margin: 8px 0 14px;
+  font-size: clamp(56px, 10vw, 96px);
+  line-height: 1;
+}
+
+.verdict-box strong span {
+  color: var(--red);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1px;
+  background: var(--line);
+}
+
+.metric {
+  display: flex;
+  min-height: 170px;
+  padding: 22px;
+  flex-direction: column;
+  background: var(--white);
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.metric-value {
+  margin: auto 0 6px;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.metric-value.small {
+  font-size: 26px;
+}
+
+.metric-note {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.positive {
+  color: #137a4a;
+}
+
+.negative {
+  color: var(--red-dark);
+}
+
+.evidence-figure {
+  margin: 36px 0 0;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.evidence-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1209 / 662;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.evidence-figure figcaption {
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.evidence-figure figcaption span {
+  margin-right: 8px;
+  color: var(--red-dark);
+  font-weight: 800;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 690px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.comparison-table thead th {
+  color: var(--white);
+  background: #171719;
+  font-size: 12px;
+}
+
+.comparison-table tbody th {
+  color: var(--ink);
+}
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .feature-grid {
@@ -464,6 +616,24 @@ p {
   color: #55555a;
   background: #ededeb;
   font-size: 14px;
+}
+
+.source-list {
+  margin: 30px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.source-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.source-list a {
+  color: var(--red-dark);
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .steps {
@@ -612,7 +782,8 @@ footer a {
 
   .toc ol {
     display: grid;
-    grid-template-columns: repeat(5, auto);
+    grid-auto-columns: minmax(105px, auto);
+    grid-auto-flow: column;
     overflow-x: auto;
   }
 
@@ -628,6 +799,10 @@ footer a {
   .cta-band {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -710,8 +885,29 @@ footer a {
   }
 
   .feature-grid,
-  .check-list {
+  .check-list,
+  .metric-grid {
     grid-template-columns: 1fr;
+  }
+
+  .verdict-box {
+    padding: 34px 24px;
+  }
+
+  .metric {
+    min-height: 140px;
+  }
+
+  .evidence-figure {
+    margin-right: -18px;
+    margin-left: -18px;
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .evidence-figure figcaption {
+    padding-right: 18px;
+    padding-left: 18px;
   }
 
   .feature {
